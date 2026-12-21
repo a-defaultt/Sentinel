@@ -1,6 +1,21 @@
 # ![Sentinel — Wazuh alert triage](assets/oscilloscope.svg)
 
+[![Response tests](https://github.com/a-defaultt/Sentinel/actions/workflows/unit-tests.yml/badge.svg?branch=main)](https://github.com/a-defaultt/Sentinel/actions/workflows/unit-tests.yml)
+
 Sentinel groups Wazuh alerts, checks indicators against threat intelligence feeds and prepares investigation reports for analysts. The Docker stack uses ChromaDB to retrieve related events and the NVIDIA Build API to draft reports.
+
+## When an accepted request changes nothing
+
+A Wazuh request can return HTTP 200 even when it reaches zero agents. Sentinel checks the affected count and reports the failure. The [regression test](tests/test_response_soar.py#L107-L110) uses a mocked API. Verifying the final state of an endpoint is a separate step.
+
+<details>
+<summary>View the recorded response test output</summary>
+
+![Thirteen mocked response tests passed in this run.](assets/response-tests.png)
+
+[Recorded run](https://github.com/a-defaultt/Sentinel/actions/runs/50796961599) · [Read the case study](https://github.com/a-defaultt/Security-Engineering-Portfolio/tree/main/04-soar-automation)
+
+</details>
 
 ---
 
