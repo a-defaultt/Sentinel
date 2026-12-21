@@ -1,6 +1,6 @@
-# Project Sentinel: Automated SOC Pipeline with NVIDIA AI
+# ![Sentinel — Wazuh alert triage](assets/oscilloscope.svg)
 
-Project Sentinel is a fully automated, Dockerized SOC pipeline designed to ingest Wazuh SIEM alerts, enrich indicators of compromise (IOCs), maintain a historical vector memory using ChromaDB, and generate AI-driven security reports via the NVIDIA Build API.
+Sentinel groups Wazuh alerts, checks indicators against threat intelligence feeds and prepares investigation reports for analysts. The Docker stack uses ChromaDB to retrieve related events and the NVIDIA Build API to draft reports.
 
 ---
 
